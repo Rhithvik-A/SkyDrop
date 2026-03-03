@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyDrop - Futuristic Drone Delivery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Space Mono', monospace;
+            background: linear-gradient(135deg, #000000 0%, #0a0a1a 50%, #050a15 100%) !important;
+            background-attachment: fixed !important;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        .orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Animated gradient background */
+        .gradient-animate {
+            background: linear-gradient(-45deg, #00d4ff, #0099ff, #00d4ff);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glow effects */
+        .glow-text {
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.8), 0 0 20px rgba(0, 153, 255, 0.6);
+        }
+
+        .glow-border {
+            border: 2px solid rgba(0, 212, 255, 0.5);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3), inset 0 0 20px rgba(0, 212, 255, 0.1);
+        }
+
+        /* Floating animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Drone animation */
+        @keyframes droneFly {
+            0% { 
+                left: -100px;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% { 
+                right: -100px;
+                opacity: 0;
+            }
+        }
+
+        .drone-fly {
+            animation: droneFly 8s linear infinite;
+        }
+
+        /* Pulse animation */
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(0, 212, 255, 0.8); }
+        }
+
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        /* Scan line animation */
+        @keyframes scanlines {
+            0% { top: -100%; }
+            100% { top: 100%; }
+        }
+
+        .scanlines::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, 
+                transparent 0%, 
+                rgba(0, 212, 255, 0.03) 50%, 
+                transparent 100%);
+            animation: scanlines 3s linear infinite;
+            pointer-events: none;
+        }
+
+        /* Slide in animation */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in-left {
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .animate-in-right {
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        .animate-fade-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Hover effects */
+        .hover-glow {
+            transition: all 0.3s ease;
+        }
+
+        .hover-glow:hover {
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.6);
+            transform: translateY(-5px);
+        }
+
+        /* Button styles */
+        .cyber-btn {
+            position: relative;
+            padding: 12px 30px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: 2px solid #00d4ff;
+            background: transparent;
+            color: #00d4ff;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .cyber-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.3), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .cyber-btn:hover {
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.6), inset 0 0 20px rgba(0, 212, 255, 0.2);
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        /* Grid background effect */
+        .grid-bg {
+            background-image: 
+                linear-gradient(rgba(0, 212, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.show {
+            display: flex;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border: 2px solid rgba(0, 212, 255, 0.5);
+            border-radius: 10px;
+            padding: 40px;
+            margin: auto;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.4);
+            animation: slideInUp 0.3s ease;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Drone icon animation */
+        .drone-icon {
+            display: inline-block;
+            font-size: 3rem;
+        }
+
+        .drone-hover {
+            transition: transform 0.3s ease;
+        }
+
+        .drone-hover:hover {
+            transform: rotate(-10deg) scale(1.1);
+        }
+
+        /* Feature cards */
+        .feature-card {
+            background: linear-gradient(135deg, rgba(15, 52, 96, 0.5) 0%, rgba(26, 26, 46, 0.5) 100%);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 10px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(0, 212, 255, 0.8);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a2e;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #00d4ff, #0099ff);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #00ffff, #00d4ff);
+        }
+
+        /* Typing animation */
+        .typing {
+            display: inline-block;
+        }
+
+        .typing::after {
+            content: '|';
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="grid-bg">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-opacity-50" style="background: rgba(10, 10, 10, 0.7);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="text-3xl">🚁</span>
+                <h1 class="text-2xl font-bold orbitron glow-text">SKYDROP</h1>
+            </div>
+            <div class="hidden md:flex gap-8">
+                <a href="#about" class="hover:text-cyan-400 transition">About</a>
+                <a href="#services" class="hover:text-cyan-400 transition">Services</a>
+                <a href="#team" class="hover:text-cyan-400 transition">Team</a>
+                <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
+            </div>
+            <button class="md:hidden text-cyan-400" id="mobileMenuBtn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+        <!-- Animated drone flying across -->
+        <div class="absolute top-1/4 left-0 w-full h-32 pointer-events-none">
+            <div class="drone-fly absolute text-5xl">🚁</div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 text-center animate-fade-up">
+            <h1 class="text-6xl md:text-8xl font-black orbitron glow-text mb-6 animate-in-left">
+                SKYDROP
+            </h1>
+            <p class="text-xl md:text-3xl mb-8 text-cyan-300 animate-in-right" style="animation-delay: 0.2s;">
+                The Future of Delivery is Here
+            </p>
+            <p class="text-lg mb-12 text-gray-300 max-w-2xl mx-auto animate-fade-up" style="animation-delay: 0.4s;">
+                Experience lightning-fast, eco-friendly drone delivery service. Delivering packages directly to your doorstep in minutes, not hours.
+            </p>
+            
+            <div class="flex gap-6 justify-center flex-wrap animate-fade-up" style="animation-delay: 0.6s;">
+                <button class="cyber-btn" onclick="document.getElementById('contactModal').classList.add('show')">
+                    Get Started
+                </button>
+                <button class="cyber-btn" onclick="document.getElementById('servicesModal').classList.add('show')">
+                    Learn More
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 relative">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-bold orbitron glow-text mb-12 text-center">About SkyDrop</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="animate-in-left" style="animation-delay: 0.2s;">
+                    <p class="text-lg mb-6 text-gray-300 leading-relaxed">
+                        SkyDrop is a revolutionary drone delivery startup transforming the logistics industry. We leverage cutting-edge drone technology to deliver packages faster, cheaper, and more sustainably than traditional methods.
+                    </p>
+                    <p class="text-lg mb-6 text-gray-300 leading-relaxed">
+                        Our mission is to make same-day delivery the standard, not the exception. We're committed to innovation, sustainability, and customer satisfaction.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">⚡</span>
+                            <span>Ultra-Fast Delivery</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">🌱</span>
+                            <span>Eco-Friendly Operations</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">🔒</span>
+                            <span>Secure & Reliable</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">📍</span>
+                            <span>Real-time Tracking</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="animate-in-right" style="animation-delay: 0.4s;">
+                    <div class="relative h-96 flex items-center justify-center">
+                        <div class="text-9xl drone-hover float">🚁</div>
+                        <div class="absolute inset-0 animate-ping opacity-20 bg-cyan-400 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 px-4 relative">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-bold orbitron glow-text mb-12 text-center">Our Services</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="feature-card hover-glow animate-fade-up" style="animation-delay: 0.1s;">
+                    <div class="text-4xl mb-4">📦</div>
+                    <h3 class="text-2xl font-bold mb-4 text-cyan-300">Express Delivery</h3>
+                    <p class="text-gray-300">Same-day delivery for packages up to 5kg. Get your items delivered in 30 minutes or less within our service area.</p>
+                </div>
+
+                <div class="feature-card hover-glow animate-fade-up" style="animation-delay: 0.2s;">
+                    <div class="text-4xl mb-4">🏢</div>
+                    <h3 class="text-2xl font-bold mb-4 text-cyan-300">Business Solutions</h3>
+                    <p class="text-gray-300">Bulk delivery services for businesses. Reduce logistics costs and improve efficiency with our enterprise solutions.</p>
+                </div>
+
+                <div class="feature-card hover-glow animate-fade-up" style="animation-delay: 0.3s;">
+                    <div class="text-4xl mb-4">🌍</div>
+                    <h3 class="text-2xl font-bold mb-4 text-cyan-300">Eco Initiative</h3>
+                    <p class="text-gray-300">100% zero-emission delivery. Our electric drones help reduce carbon footprint and build a sustainable future.</p>
+                </div>
+
+                <div class="feature-card hover-glow animate-fade-up" style="animation-delay: 0.4s;">
+                    <div class="text-4xl mb-4">🔄</div>
+                    <h3 class="text-2xl font-bold mb-4 text-cyan-300">Scheduled Delivery</h3>
+                    <p class="text-gray-300">Book deliveries in advance. Perfect for recurring shipments and planned logistics operations.</p>
+                </div>
+
+                <div class="feature-card hover-glow animate-fade-up" style="animation-delay: 0.5s;">
+                    <div class="text-4xl mb-4">🛡️</div>
+                    <h3 class="text-2xl font-bold mb-4 text-cyan-300">Premium Security</h3>
+                    <p class="text-gray-300">Advanced tracking, encrypted delivery, and insurance coverage for high-value items.</p>
+                </div>
+
+                <div class="feature-card hover-glow animate-fade-up" style="animation-delay: 0.6s;">
+                    <div class="text-4xl mb-4">📱</div>
+                    <h3 class="text-2xl font-bold mb-4 text-cyan-300">Mobile App</h3>
+                    <p class="text-gray-300">Easy-to-use app for tracking deliveries, scheduling pickups, and managing your account in real-time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-20 px-4 relative">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-bold orbitron glow-text mb-12 text-center">Meet The Team</h2>
+            
+            <div class="grid md:grid-cols-1 gap-12 max-w-2xl mx-auto">
+                <div class="feature-card hover-glow text-center animate-fade-up">
+                    <div class="text-7xl mb-4">👨‍💼</div>
+                    <h3 class="text-3xl font-bold mb-2 text-cyan-300">Rhithvik Ashok</h3>
+                    <p class="text-lg text-gray-400 mb-4">Founder & CEO</p>
+                    <p class="text-gray-300 mb-6">Visionary entrepreneur with a passion for technology and sustainable innovation. Leading SkyDrop to revolutionize the delivery industry.</p>
+                    <div class="space-y-3 text-left">
+                        <p class="flex items-center gap-3"><span class="text-cyan-400">✉️</span> rhithvik.ashok@gmail.com</p>
+                        <p class="flex items-center gap-3"><span class="text-cyan-400">📍</span> Gardens 106, Dubai, UAE</p>
+                        <p class="flex items-center gap-3"><span class="text-cyan-400">📱</span> +971 585812342</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 px-4 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center animate-fade-up" style="animation-delay: 0.1s;">
+                    <div class="text-5xl font-bold text-cyan-400 glow-text mb-2">500+</div>
+                    <p class="text-gray-300">Deliveries Completed</p>
+                </div>
+                <div class="text-center animate-fade-up" style="animation-delay: 0.2s;">
+                    <div class="text-5xl font-bold text-cyan-400 glow-text mb-2">50+</div>
+                    <p class="text-gray-300">Active Drones</p>
+                </div>
+                <div class="text-center animate-fade-up" style="animation-delay: 0.3s;">
+                    <div class="text-5xl font-bold text-cyan-400 glow-text mb-2">30 min</div>
+                    <p class="text-gray-300">Avg Delivery Time</p>
+                </div>
+                <div class="text-center animate-fade-up" style="animation-delay: 0.4s;">
+                    <div class="text-5xl font-bold text-cyan-400 glow-text mb-2">99.9%</div>
+                    <p class="text-gray-300">Success Rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 relative">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-bold orbitron glow-text mb-12 text-center">Get In Touch</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                <div class="feature-card text-center hover-glow animate-fade-up" style="animation-delay: 0.1s;">
+                    <div class="text-4xl mb-4">📧</div>
+                    <h3 class="text-xl font-bold mb-2 text-cyan-300">Email</h3>
+                    <p class="text-gray-300 break-all">rhithvik.ashok@gmail.com</p>
+                </div>
+
+                <div class="feature-card text-center hover-glow animate-fade-up" style="animation-delay: 0.2s;">
+                    <div class="text-4xl mb-4">📞</div>
+                    <h3 class="text-xl font-bold mb-2 text-cyan-300">Phone</h3>
+                    <p class="text-gray-300">+971 585812342</p>
+                </div>
+
+                <div class="feature-card text-center hover-glow animate-fade-up" style="animation-delay: 0.3s;">
+                    <div class="text-4xl mb-4">📍</div>
+                    <h3 class="text-xl font-bold mb-2 text-cyan-300">Address</h3>
+                    <p class="text-gray-300">Gardens 106<br>Dubai, UAE</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-12 animate-fade-up" style="animation-delay: 0.4s;">
+                <button class="cyber-btn" onclick="document.getElementById('contactModal').classList.add('show')">
+                    Send Message
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-cyan-900 py-12 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="flex items-center justify-center gap-2 mb-6">
+                <span class="text-2xl">🚁</span>
+                <h3 class="text-xl font-bold orbitron glow-text">SKYDROP</h3>
+            </div>
+            <p class="text-gray-400 mb-4">© 2026 SkyDrop. All rights reserved.</p>
+            <p class="text-gray-500 text-sm">Delivering the future, today.</p>
+        </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold orbitron glow-text">Contact Us</h2>
+                <button onclick="closeModal('contactModal')" class="text-2xl text-gray-400 hover:text-cyan-400">×</button>
+            </div>
+            
+            <form id="contactForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold mb-2 text-cyan-300">Full Name</label>
+                    <input type="text" placeholder="Your Name" required class="w-full px-4 py-2 bg-gray-900 border border-cyan-500 rounded text-white focus:outline-none focus:border-cyan-300 focus:box-shadow-glow" />
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold mb-2 text-cyan-300">Email</label>
+                    <input type="email" placeholder="your.email@example.com" required class="w-full px-4 py-2 bg-gray-900 border border-cyan-500 rounded text-white focus:outline-none focus:border-cyan-300" />
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold mb-2 text-cyan-300">Message</label>
+                    <textarea placeholder="Your message..." rows="4" required class="w-full px-4 py-2 bg-gray-900 border border-cyan-500 rounded text-white focus:outline-none focus:border-cyan-300"></textarea>
+                </div>
+
+                <button type="submit" class="cyber-btn w-full">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Services Modal -->
+    <div id="servicesModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold orbitron glow-text">Our Services</h2>
+                <button onclick="closeModal('servicesModal')" class="text-2xl text-gray-400 hover:text-cyan-400">×</button>
+            </div>
+            
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-xl font-bold text-cyan-300 mb-2">🚀 Express Delivery</h3>
+                    <p class="text-gray-300">Same-day delivery for packages up to 5kg. Guaranteed delivery in 30 minutes within service areas.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-cyan-300 mb-2">🏢 Enterprise Solutions</h3>
+                    <p class="text-gray-300">Customized logistics solutions for businesses with bulk delivery capabilities and dedicated support.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-cyan-300 mb-2">🌱 Sustainable Delivery</h3>
+                    <p class="text-gray-300">100% eco-friendly operations using electric drones to minimize carbon footprint.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-cyan-300 mb-2">📱 Real-Time Tracking</h3>
+                    <p class="text-gray-300">Monitor your delivery in real-time with GPS tracking, notifications, and live updates.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Close modal functions
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+        }
+
+        // Close modal on outside click
+        window.addEventListener('click', (event) => {
+            const contactModal = document.getElementById('contactModal');
+            const servicesModal = document.getElementById('servicesModal');
+            
+            if (event.target === contactModal) {
+                contactModal.classList.remove('show');
+            }
+            if (event.target === servicesModal) {
+                servicesModal.classList.remove('show');
+            }
+        });
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            document.getElementById('contactForm').reset();
+            document.getElementById('contactModal').classList.remove('show');
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            alert('Mobile menu functionality can be added here');
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Add animation class on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .animate-fade-up, .animate-in-left, .animate-in-right').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
